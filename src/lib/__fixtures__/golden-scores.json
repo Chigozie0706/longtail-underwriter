@@ -1,0 +1,1507 @@
+{
+  "healthy": {
+    "verdict": "Monitor",
+    "baseVerdict": "Monitor",
+    "riskScore": 0,
+    "confidence": 0.77,
+    "method": {
+      "totalWeight": 100,
+      "evaluatedWeight": 100,
+      "coverage": 1,
+      "meanConfidence": 0.77,
+      "bands": {
+        "monitorBelow": 35,
+        "cautionBelow": 65
+      }
+    },
+    "escalations": [],
+    "unavailable": [],
+    "findings": [
+      {
+        "id": "liquidity_depth",
+        "status": "clear",
+        "severity": "low",
+        "weight": 16,
+        "riskPoints": 0,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "liquidity_usd",
+            1500000
+          ],
+          [
+            "pools_returned",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "liquidity_vs_valuation",
+        "status": "clear",
+        "severity": "low",
+        "weight": 9,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "liquidity_usd",
+            1500000
+          ],
+          [
+            "valuation_usd",
+            5000000
+          ],
+          [
+            "liquidity_to_valuation",
+            0.3
+          ]
+        ]
+      },
+      {
+        "id": "pool_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "top_pool_share",
+            0.6
+          ],
+          [
+            "pools_with_min_reserve",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "venue_coverage",
+        "status": "clear",
+        "severity": "low",
+        "weight": 9,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "listed_venues",
+            10
+          ],
+          [
+            "active_venues",
+            10
+          ],
+          [
+            "top_venue_share",
+            0.1
+          ],
+          [
+            "dex_venues",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "price_consistency",
+        "status": "clear",
+        "severity": "low",
+        "weight": 11,
+        "riskPoints": 0,
+        "confidence": 0.75,
+        "metrics": [
+          [
+            "venues_compared",
+            13
+          ],
+          [
+            "median_price",
+            0.501
+          ],
+          [
+            "max_deviation",
+            0.003992015968063875
+          ],
+          [
+            "max_deviation_venue",
+            "meteora pool TEST / SOL (meteora)"
+          ],
+          [
+            "venues_over_5pct",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "trading_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            400000
+          ],
+          [
+            "tx_count_24h",
+            2250
+          ]
+        ]
+      },
+      {
+        "id": "volume_liquidity_ratio",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.7,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            400000
+          ],
+          [
+            "liquidity_usd",
+            1500000
+          ],
+          [
+            "turnover",
+            0.26666666666666666
+          ]
+        ]
+      },
+      {
+        "id": "trade_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "trades_sampled",
+            60
+          ],
+          [
+            "top_wallet_share",
+            0.03333333333333333
+          ],
+          [
+            "top3_wallet_share",
+            0.1
+          ],
+          [
+            "distinct_wallets",
+            40
+          ],
+          [
+            "buy_share_of_trades",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "volatility",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "candles",
+            24
+          ],
+          [
+            "low_price",
+            0.48
+          ],
+          [
+            "high_price",
+            0.53
+          ],
+          [
+            "range",
+            0.10416666666666674
+          ]
+        ]
+      },
+      {
+        "id": "holder_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 12,
+        "riskPoints": 0,
+        "confidence": 0.55,
+        "metrics": [
+          [
+            "top1",
+            0.03
+          ],
+          [
+            "top5",
+            0.115
+          ],
+          [
+            "top10",
+            0.185
+          ],
+          [
+            "holders_returned",
+            10
+          ]
+        ]
+      },
+      {
+        "id": "holder_trend",
+        "status": "clear",
+        "severity": "low",
+        "weight": 3,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "holders_now",
+            4200
+          ],
+          [
+            "holders_start",
+            4000
+          ],
+          [
+            "holder_change",
+            0.05
+          ]
+        ]
+      },
+      {
+        "id": "mint_authority",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.95,
+        "metrics": [
+          [
+            "mint_authority",
+            null
+          ],
+          [
+            "token_program",
+            "spl-token"
+          ]
+        ]
+      },
+      {
+        "id": "freeze_and_extensions",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.9,
+        "metrics": [
+          [
+            "freeze_authority",
+            null
+          ],
+          [
+            "extensions",
+            "none"
+          ]
+        ]
+      },
+      {
+        "id": "onchain_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.43,
+        "metrics": [
+          [
+            "recent_signatures",
+            25
+          ],
+          [
+            "newest_signature_time",
+            "2025-12-06T05:46:40.000Z"
+          ]
+        ]
+      },
+      {
+        "id": "data_quality",
+        "status": "flagged",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.81,
+        "metrics": [
+          [
+            "sources_ok",
+            11
+          ],
+          [
+            "sources_attempted",
+            11
+          ],
+          [
+            "sources_stale",
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "thinWithAuthorities": {
+    "verdict": "Avoid",
+    "baseVerdict": "Caution",
+    "riskScore": 35,
+    "confidence": 0.77,
+    "method": {
+      "totalWeight": 100,
+      "evaluatedWeight": 100,
+      "coverage": 1,
+      "meanConfidence": 0.77,
+      "bands": {
+        "monitorBelow": 35,
+        "cautionBelow": 65
+      }
+    },
+    "escalations": [
+      [
+        "critical_finding",
+        false
+      ],
+      [
+        "unexitable_liquidity",
+        true
+      ],
+      [
+        "mint_authority_with_thin_liquidity",
+        false
+      ],
+      [
+        "multiple_high_findings",
+        false
+      ]
+    ],
+    "unavailable": [],
+    "findings": [
+      {
+        "id": "liquidity_depth",
+        "status": "flagged",
+        "severity": "critical",
+        "weight": 16,
+        "riskPoints": 16,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "liquidity_usd",
+            3000
+          ],
+          [
+            "pools_returned",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "liquidity_vs_valuation",
+        "status": "flagged",
+        "severity": "critical",
+        "weight": 9,
+        "riskPoints": 9,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "liquidity_usd",
+            3000
+          ],
+          [
+            "valuation_usd",
+            5000000
+          ],
+          [
+            "liquidity_to_valuation",
+            0.0006
+          ]
+        ]
+      },
+      {
+        "id": "pool_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "top_pool_share",
+            0.6
+          ],
+          [
+            "pools_with_min_reserve",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "venue_coverage",
+        "status": "clear",
+        "severity": "low",
+        "weight": 9,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "listed_venues",
+            10
+          ],
+          [
+            "active_venues",
+            10
+          ],
+          [
+            "top_venue_share",
+            0.1
+          ],
+          [
+            "dex_venues",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "price_consistency",
+        "status": "clear",
+        "severity": "low",
+        "weight": 11,
+        "riskPoints": 0,
+        "confidence": 0.75,
+        "metrics": [
+          [
+            "venues_compared",
+            13
+          ],
+          [
+            "median_price",
+            0.501
+          ],
+          [
+            "max_deviation",
+            0.003992015968063875
+          ],
+          [
+            "max_deviation_venue",
+            "meteora pool TEST / SOL (meteora)"
+          ],
+          [
+            "venues_over_5pct",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "trading_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            400000
+          ],
+          [
+            "tx_count_24h",
+            2250
+          ]
+        ]
+      },
+      {
+        "id": "volume_liquidity_ratio",
+        "status": "flagged",
+        "severity": "critical",
+        "weight": 4,
+        "riskPoints": 4,
+        "confidence": 0.7,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            400000
+          ],
+          [
+            "liquidity_usd",
+            3000
+          ],
+          [
+            "turnover",
+            133.33333333333334
+          ]
+        ]
+      },
+      {
+        "id": "trade_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "trades_sampled",
+            60
+          ],
+          [
+            "top_wallet_share",
+            0.03333333333333333
+          ],
+          [
+            "top3_wallet_share",
+            0.1
+          ],
+          [
+            "distinct_wallets",
+            40
+          ],
+          [
+            "buy_share_of_trades",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "volatility",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "candles",
+            24
+          ],
+          [
+            "low_price",
+            0.48
+          ],
+          [
+            "high_price",
+            0.53
+          ],
+          [
+            "range",
+            0.10416666666666674
+          ]
+        ]
+      },
+      {
+        "id": "holder_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 12,
+        "riskPoints": 0,
+        "confidence": 0.55,
+        "metrics": [
+          [
+            "top1",
+            0.03
+          ],
+          [
+            "top5",
+            0.115
+          ],
+          [
+            "top10",
+            0.185
+          ],
+          [
+            "holders_returned",
+            10
+          ]
+        ]
+      },
+      {
+        "id": "holder_trend",
+        "status": "clear",
+        "severity": "low",
+        "weight": 3,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "holders_now",
+            4200
+          ],
+          [
+            "holders_start",
+            4000
+          ],
+          [
+            "holder_change",
+            0.05
+          ]
+        ]
+      },
+      {
+        "id": "mint_authority",
+        "status": "flagged",
+        "severity": "medium",
+        "weight": 7,
+        "riskPoints": 3.5,
+        "confidence": 0.95,
+        "metrics": [
+          [
+            "mint_authority",
+            "AuthorityAddr"
+          ],
+          [
+            "token_program",
+            "spl-token"
+          ]
+        ]
+      },
+      {
+        "id": "freeze_and_extensions",
+        "status": "flagged",
+        "severity": "medium",
+        "weight": 4,
+        "riskPoints": 2,
+        "confidence": 0.9,
+        "metrics": [
+          [
+            "freeze_authority",
+            "FreezeAddr"
+          ],
+          [
+            "extensions",
+            "none"
+          ]
+        ]
+      },
+      {
+        "id": "onchain_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.43,
+        "metrics": [
+          [
+            "recent_signatures",
+            25
+          ],
+          [
+            "newest_signature_time",
+            "2025-12-06T05:46:40.000Z"
+          ]
+        ]
+      },
+      {
+        "id": "data_quality",
+        "status": "flagged",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.81,
+        "metrics": [
+          [
+            "sources_ok",
+            11
+          ],
+          [
+            "sources_attempted",
+            11
+          ],
+          [
+            "sources_stale",
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "partial": {
+    "verdict": "Monitor",
+    "baseVerdict": "Monitor",
+    "riskScore": 0,
+    "confidence": 0.69,
+    "method": {
+      "totalWeight": 100,
+      "evaluatedWeight": 91,
+      "coverage": 0.91,
+      "meanConfidence": 0.75,
+      "bands": {
+        "monitorBelow": 35,
+        "cautionBelow": 65
+      }
+    },
+    "escalations": [],
+    "unavailable": [
+      "venue_coverage"
+    ],
+    "findings": [
+      {
+        "id": "liquidity_depth",
+        "status": "clear",
+        "severity": "low",
+        "weight": 16,
+        "riskPoints": 0,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "liquidity_usd",
+            1500000
+          ],
+          [
+            "pools_returned",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "liquidity_vs_valuation",
+        "status": "clear",
+        "severity": "low",
+        "weight": 9,
+        "riskPoints": 0,
+        "confidence": 0.7,
+        "metrics": [
+          [
+            "liquidity_usd",
+            1500000
+          ],
+          [
+            "valuation_usd",
+            5000000
+          ],
+          [
+            "liquidity_to_valuation",
+            0.3
+          ]
+        ]
+      },
+      {
+        "id": "pool_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "top_pool_share",
+            0.6
+          ],
+          [
+            "pools_with_min_reserve",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "price_consistency",
+        "status": "clear",
+        "severity": "low",
+        "weight": 11,
+        "riskPoints": 0,
+        "confidence": 0.75,
+        "metrics": [
+          [
+            "venues_compared",
+            3
+          ],
+          [
+            "median_price",
+            0.5
+          ],
+          [
+            "max_deviation",
+            0.0020000000000000018
+          ],
+          [
+            "max_deviation_venue",
+            "orca pool TEST / SOL (orca)"
+          ],
+          [
+            "venues_over_5pct",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "trading_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            400000
+          ],
+          [
+            "tx_count_24h",
+            2250
+          ]
+        ]
+      },
+      {
+        "id": "volume_liquidity_ratio",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.7,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            400000
+          ],
+          [
+            "liquidity_usd",
+            1500000
+          ],
+          [
+            "turnover",
+            0.26666666666666666
+          ]
+        ]
+      },
+      {
+        "id": "trade_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "trades_sampled",
+            60
+          ],
+          [
+            "top_wallet_share",
+            0.03333333333333333
+          ],
+          [
+            "top3_wallet_share",
+            0.1
+          ],
+          [
+            "distinct_wallets",
+            40
+          ],
+          [
+            "buy_share_of_trades",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "volatility",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "candles",
+            24
+          ],
+          [
+            "low_price",
+            0.48
+          ],
+          [
+            "high_price",
+            0.53
+          ],
+          [
+            "range",
+            0.10416666666666674
+          ]
+        ]
+      },
+      {
+        "id": "holder_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 12,
+        "riskPoints": 0,
+        "confidence": 0.55,
+        "metrics": [
+          [
+            "top1",
+            0.03
+          ],
+          [
+            "top5",
+            0.115
+          ],
+          [
+            "top10",
+            0.185
+          ],
+          [
+            "holders_returned",
+            10
+          ]
+        ]
+      },
+      {
+        "id": "holder_trend",
+        "status": "clear",
+        "severity": "low",
+        "weight": 3,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "holders_now",
+            4200
+          ],
+          [
+            "holders_start",
+            4000
+          ],
+          [
+            "holder_change",
+            0.05
+          ]
+        ]
+      },
+      {
+        "id": "mint_authority",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.95,
+        "metrics": [
+          [
+            "mint_authority",
+            null
+          ],
+          [
+            "token_program",
+            "spl-token"
+          ]
+        ]
+      },
+      {
+        "id": "freeze_and_extensions",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.9,
+        "metrics": [
+          [
+            "freeze_authority",
+            null
+          ],
+          [
+            "extensions",
+            "none"
+          ]
+        ]
+      },
+      {
+        "id": "onchain_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.43,
+        "metrics": [
+          [
+            "recent_signatures",
+            25
+          ],
+          [
+            "newest_signature_time",
+            "2025-12-06T05:46:40.000Z"
+          ]
+        ]
+      },
+      {
+        "id": "data_quality",
+        "status": "flagged",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.81,
+        "metrics": [
+          [
+            "sources_ok",
+            9
+          ],
+          [
+            "sources_attempted",
+            11
+          ],
+          [
+            "sources_stale",
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "insufficient": {
+    "verdict": "Insufficient data",
+    "baseVerdict": null,
+    "riskScore": 0,
+    "confidence": 0.1,
+    "method": {
+      "totalWeight": 100,
+      "evaluatedWeight": 11,
+      "coverage": 0.11,
+      "meanConfidence": 0.93,
+      "bands": {
+        "monitorBelow": 35,
+        "cautionBelow": 65
+      }
+    },
+    "escalations": [],
+    "unavailable": [
+      "liquidity_depth",
+      "liquidity_vs_valuation",
+      "pool_concentration",
+      "venue_coverage",
+      "price_consistency",
+      "trading_activity",
+      "volume_liquidity_ratio",
+      "trade_concentration",
+      "volatility",
+      "holder_concentration",
+      "holder_trend",
+      "onchain_activity"
+    ],
+    "findings": [
+      {
+        "id": "mint_authority",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.95,
+        "metrics": [
+          [
+            "mint_authority",
+            null
+          ],
+          [
+            "token_program",
+            "spl-token"
+          ]
+        ]
+      },
+      {
+        "id": "freeze_and_extensions",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.9,
+        "metrics": [
+          [
+            "freeze_authority",
+            null
+          ],
+          [
+            "extensions",
+            "none"
+          ]
+        ]
+      },
+      {
+        "id": "data_quality",
+        "status": "clear",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.95,
+        "metrics": [
+          [
+            "sources_ok",
+            0
+          ],
+          [
+            "sources_attempted",
+            0
+          ],
+          [
+            "sources_stale",
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "unlistedLongTail": {
+    "verdict": "Avoid",
+    "baseVerdict": "Caution",
+    "riskScore": 55,
+    "confidence": 0.75,
+    "method": {
+      "totalWeight": 100,
+      "evaluatedWeight": 100,
+      "coverage": 1,
+      "meanConfidence": 0.75,
+      "bands": {
+        "monitorBelow": 35,
+        "cautionBelow": 65
+      }
+    },
+    "escalations": [
+      [
+        "critical_finding",
+        false
+      ],
+      [
+        "mint_authority_with_thin_liquidity",
+        true
+      ],
+      [
+        "multiple_high_findings",
+        false
+      ]
+    ],
+    "unavailable": [],
+    "findings": [
+      {
+        "id": "liquidity_depth",
+        "status": "flagged",
+        "severity": "high",
+        "weight": 16,
+        "riskPoints": 12.8,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "liquidity_usd",
+            7640
+          ],
+          [
+            "pools_returned",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "liquidity_vs_valuation",
+        "status": "flagged",
+        "severity": "high",
+        "weight": 9,
+        "riskPoints": 7.2,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "liquidity_usd",
+            7640
+          ],
+          [
+            "valuation_usd",
+            1230000
+          ],
+          [
+            "liquidity_to_valuation",
+            0.006211382113821138
+          ]
+        ]
+      },
+      {
+        "id": "pool_concentration",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "top_pool_share",
+            0.7561079344076367
+          ],
+          [
+            "pools_with_min_reserve",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "venue_coverage",
+        "status": "flagged",
+        "severity": "medium",
+        "weight": 9,
+        "riskPoints": 4.5,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "coingecko_listing",
+            false
+          ],
+          [
+            "dex_venues",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "price_consistency",
+        "status": "flagged",
+        "severity": "low",
+        "weight": 11,
+        "riskPoints": 2.75,
+        "confidence": 0.75,
+        "metrics": [
+          [
+            "venues_compared",
+            2
+          ],
+          [
+            "median_price",
+            0.0127
+          ],
+          [
+            "max_deviation",
+            0.03149606299212607
+          ],
+          [
+            "max_deviation_venue",
+            "orca pool TEST / SOL (orca)"
+          ],
+          [
+            "venues_over_5pct",
+            0
+          ]
+        ]
+      },
+      {
+        "id": "trading_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 7,
+        "riskPoints": 0,
+        "confidence": 0.85,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            52000
+          ],
+          [
+            "tx_count_24h",
+            208
+          ]
+        ]
+      },
+      {
+        "id": "volume_liquidity_ratio",
+        "status": "flagged",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 1,
+        "confidence": 0.7,
+        "metrics": [
+          [
+            "volume_24h_usd",
+            52000
+          ],
+          [
+            "liquidity_usd",
+            7640
+          ],
+          [
+            "turnover",
+            6.806282722513089
+          ]
+        ]
+      },
+      {
+        "id": "trade_concentration",
+        "status": "flagged",
+        "severity": "critical",
+        "weight": 7,
+        "riskPoints": 7,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "trades_sampled",
+            60
+          ],
+          [
+            "top_wallet_share",
+            0.8
+          ],
+          [
+            "top3_wallet_share",
+            0.82
+          ],
+          [
+            "distinct_wallets",
+            34
+          ],
+          [
+            "buy_share_of_trades",
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "volatility",
+        "status": "flagged",
+        "severity": "critical",
+        "weight": 7,
+        "riskPoints": 7,
+        "confidence": 0.8,
+        "metrics": [
+          [
+            "candles",
+            23
+          ],
+          [
+            "low_price",
+            0.0058
+          ],
+          [
+            "high_price",
+            0.53
+          ],
+          [
+            "range",
+            90.3793103448276
+          ]
+        ]
+      },
+      {
+        "id": "holder_concentration",
+        "status": "flagged",
+        "severity": "high",
+        "weight": 12,
+        "riskPoints": 9.6,
+        "confidence": 0.55,
+        "metrics": [
+          [
+            "top1",
+            0.382
+          ],
+          [
+            "top5",
+            0.467
+          ],
+          [
+            "top10",
+            0.537
+          ],
+          [
+            "holders_returned",
+            10
+          ]
+        ]
+      },
+      {
+        "id": "holder_trend",
+        "status": "clear",
+        "severity": "low",
+        "weight": 3,
+        "riskPoints": 0,
+        "confidence": 0.6,
+        "metrics": [
+          [
+            "holders_now",
+            4200
+          ],
+          [
+            "holders_start",
+            4000
+          ],
+          [
+            "holder_change",
+            0.05
+          ]
+        ]
+      },
+      {
+        "id": "mint_authority",
+        "status": "flagged",
+        "severity": "medium",
+        "weight": 7,
+        "riskPoints": 3.5,
+        "confidence": 0.95,
+        "metrics": [
+          [
+            "mint_authority",
+            "AuthorityAddr"
+          ],
+          [
+            "token_program",
+            "spl-token"
+          ]
+        ]
+      },
+      {
+        "id": "freeze_and_extensions",
+        "status": "clear",
+        "severity": "low",
+        "weight": 4,
+        "riskPoints": 0,
+        "confidence": 0.9,
+        "metrics": [
+          [
+            "freeze_authority",
+            null
+          ],
+          [
+            "extensions",
+            "none"
+          ]
+        ]
+      },
+      {
+        "id": "onchain_activity",
+        "status": "clear",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.43,
+        "metrics": [
+          [
+            "recent_signatures",
+            25
+          ],
+          [
+            "newest_signature_time",
+            "2025-12-06T05:46:40.000Z"
+          ]
+        ]
+      },
+      {
+        "id": "data_quality",
+        "status": "flagged",
+        "severity": "low",
+        "weight": 0,
+        "riskPoints": 0,
+        "confidence": 0.81,
+        "metrics": [
+          [
+            "sources_ok",
+            11
+          ],
+          [
+            "sources_attempted",
+            11
+          ],
+          [
+            "sources_stale",
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}
