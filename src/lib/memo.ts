@@ -19,6 +19,30 @@ const SECTION_DEFS: Array<{ id: MemoSection['id']; title: string; checks: string
   { id: 'data_gaps', title: 'Data availability and freshness', checks: ['data_quality'] },
 ]
 
+const TAGLINES: Record<string, string> = {
+  Monitor: 'The checks that ran found no material risk signals. This is not a guarantee of safety.',
+  Caution: 'Elevated risk signals were found. Verify the flagged items before trading.',
+  Avoid: 'Conditions where exits may be difficult or the data cannot be relied on.',
+  'Insufficient data': 'Missing data sources are listed below. This is not a sign that the token is safe.',
+}
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
+
+/**
+ * One-line subtitle under the verdict. A Monitor verdict can still contain flagged checks (the score is weight-based),
+ * so the "no material risk signals" wording is only used when no scored check is flagged medium or higher.
+ */
+export function verdictTagline(a: RiskAssessment): string {
+  if (a.verdict === 'Monitor') {
+    const flagged = a.findings.filter((f) => f.weight > 0 && f.status === 'flagged')
+    const high = flagged.filter((f) => SEV_RANK[f.severity] >= SEV_RANK.high).length
+    const medium = flagged.filter((f) => f.severity === 'medium').length
+    if (high) return `Overall risk is low, but ${high} ${plural(high, 'check raised a high-severity flag', 'checks raised high-severity flags')}. Review ${plural(high, 'it', 'them')} below.`
+    if (medium) return `Overall risk is low, but ${medium} ${plural(medium, 'check raised a medium-severity flag', 'checks raised medium-severity flags')}. Review ${plural(medium, 'it', 'them')} below.`
+  }
+  return TAGLINES[a.verdict]
+}
+
 const bySeverity = (a: Finding, b: Finding) => SEV_RANK[b.severity] - SEV_RANK[a.severity] || b.riskPoints - a.riskPoints
 
 const sentence = (text: string, findingIds: string[], fallback: string[]): MemoSentence => ({
@@ -111,7 +135,12 @@ export function generateMemo(a: RiskAssessment, label: string): Memo {
   } else if (a.verdict === 'Caution') {
     recommendedActions.push(sentence('Treat this token as elevated risk: keep any position small and verify the flagged items independently before trading.', flagged.map((f) => f.id), anyIds))
   } else {
-    recommendedActions.push(sentence('No scored check raised a high-severity signal. If you trade, stay within the guardrails below and re-run this analysis before adding to a position.', anyIds, allIds))
+    const high = flagged.filter((f) => SEV_RANK[f.severity] >= SEV_RANK.high)
+    recommendedActions.push(
+      high.length
+        ? sentence(`Overall risk is low, but ${high.length} ${plural(high.length, 'check raised a high-severity flag', 'checks raised high-severity flags')}. Verify ${plural(high.length, 'it', 'them')} independently before trading, and stay within the guardrails below.`, high.map((f) => f.id), anyIds)
+        : sentence('No scored check raised a high-severity signal. If you trade, stay within the guardrails below and re-run this analysis before adding to a position.', anyIds, allIds),
+    )
   }
   for (const f of flagged.slice(0, 5)) recommendedActions.push({ text: `${f.title}: ${f.recommendedAction}`, findingIds: [f.id] })
 

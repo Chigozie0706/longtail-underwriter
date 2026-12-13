@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { generateMemo, memoToText } from './memo'
+import { generateMemo, memoToText, verdictTagline } from './memo'
 import { assessRisk } from './risk-engine'
 import { healthyInput, markUnavailable } from './__fixtures__/market'
 import type { EngineInput } from './risk-engine'
@@ -74,5 +74,54 @@ describe('memo content', () => {
     const a = assessRisk(scenarios()[3][1])
     const memo = generateMemo(a, 'Test Token (TEST)')
     expect(memo.executiveSummary.map((s) => s.text).join(' ')).toMatch(/could not be evaluated/)
+  })
+})
+
+describe('Monitor wording never contradicts the findings', () => {
+  /** Monitor-band score (a single high flag on a 12-weight check) that still contains a High finding. */
+  const monitorWithHigh = () => {
+    const i = healthyInput()
+    i.holders!.data.holders[0].pct = 45
+    return i
+  }
+  it('uses the "no material risk signals" wording only when nothing is flagged medium or higher', () => {
+    const a = assessRisk(healthyInput())
+    expect(a.verdict).toBe('Monitor')
+    expect(verdictTagline(a)).toMatch(/no material risk signals/)
+    expect(generateMemo(a, 'T').recommendedActions[0].text).toMatch(/^No scored check raised a high-severity signal/)
+  })
+  it('acknowledges a high-severity flag under a Monitor verdict, in the subtitle and the first action', () => {
+    const a = assessRisk(monitorWithHigh())
+    expect(a.verdict).toBe('Monitor')
+    expect(a.findings.find((f) => f.id === 'holder_concentration')).toMatchObject({ status: 'flagged', severity: 'high' })
+    const tagline = verdictTagline(a)
+    expect(tagline).toBe('Overall risk is low, but 1 check raised a high-severity flag. Review it below.')
+    expect(tagline).not.toMatch(/no material risk signals/)
+    const first = generateMemo(a, 'T').recommendedActions[0]
+    expect(first.text).toBe('Overall risk is low, but 1 check raised a high-severity flag. Verify it independently before trading, and stay within the guardrails below.')
+    expect(first.text).not.toMatch(/No scored check raised a high-severity/)
+    expect(first.findingIds).toEqual(['holder_concentration'])
+  })
+  it('pluralizes correctly for several high flags', () => {
+    const i = monitorWithHigh()
+    i.trades!.value.data.forEach((t, idx) => { if (idx % 2 === 0) t.wallet = 'whale' })
+    const a = assessRisk(i)
+    expect(a.verdict).toBe('Monitor')
+    expect(verdictTagline(a)).toBe('Overall risk is low, but 2 checks raised high-severity flags. Review them below.')
+  })
+  it('mentions medium flags under Monitor, and leaves Caution/Avoid/Insufficient wording alone', () => {
+    const med = healthyInput()
+    med.mintInfo!.data = { ...med.mintInfo!.data, mintAuthority: 'AuthorityAddr' } // medium, weight 7 -> still Monitor
+    const a = assessRisk(med)
+    expect(a.verdict).toBe('Monitor')
+    expect(verdictTagline(a)).toBe('Overall risk is low, but 1 check raised a medium-severity flag. Review it below.')
+    expect(verdictTagline({ ...a, verdict: 'Caution' })).toMatch(/^Elevated risk signals/)
+    expect(verdictTagline({ ...a, verdict: 'Avoid' })).toMatch(/^Conditions where exits may be difficult/)
+    expect(verdictTagline({ ...a, verdict: 'Insufficient data' })).toMatch(/^Missing data sources/)
+  })
+  it('keeps every new sentence mapped to real finding ids', () => {
+    const a = assessRisk(monitorWithHigh())
+    const known = new Set([...a.findings.map((f) => f.id), ...a.unavailable.map((u) => u.id)])
+    for (const s of generateMemo(a, 'T').recommendedActions) for (const id of s.findingIds) expect(known.has(id)).toBe(true)
   })
 })
