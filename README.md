@@ -11,6 +11,21 @@ and actionable pre-trade guardrails.
 > built from fixed templates filled with computed values. The signals are market-integrity, liquidity and
 > concentration indicators from public data. They are not fraud detection and not rug-pull prediction.
 
+**Live app:** [https://longtail-underwriter.vercel.app](https://longtail-underwriter.vercel.app)
+**Demo video:** [https://youtu.be/A6L2ypsAQM4](https://youtu.be/A6L2ypsAQM4)
+
+![LongTail Underwriter landing page: mint input and three pillars—cross-venue consistency, liquidity check, evidence-linked verdict](./docs/screenshots/landing.png)
+_Paste any Solana token mint and get a read-only, evidence-linked risk analysis._
+
+![LongTail Underwriter Monitor verdict for Pippin: risk score 17/100, 76% confidence, full data coverage](./docs/screenshots/memo-verdict.png)
+_Pippin analyzed live: a Monitor verdict at 17/100 with 76% confidence—high top-holder concentration is the one high-severity flag._
+
+![Top-holder concentration finding flagged High: largest holder 27.1%, top 10 hold 69.9%, sourced to CoinGecko top holders](./docs/screenshots/memo-findings.png)
+_Top-holder concentration—the one High-severity flag: 27.1% in a single wallet, with its scoring weight and CoinGecko source line._
+
+![Trading concentration finding flagged Medium: top wallet 40% of volume, top three 67%, sourced to CoinGecko trades](./docs/screenshots/memo-findings2.png)
+_Trading concentration shows who's behind the volume—flagged Medium, with the metric table and CoinGecko source line._
+
 Market data by [CoinGecko](https://www.coingecko.com/en/api).
 
 ## Status
